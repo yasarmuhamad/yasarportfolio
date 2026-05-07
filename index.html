@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T. Muhamad Yasar | Digital Marketing Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-black: #0a0a0a;
+            --bg-dark: #111111;
+            --bg-card: #1a1a1a;
+            --bg-hover: #222222;
+            --yellow-primary: #f5c518;
+            --yellow-glow: rgba(245, 197, 24, 0.3);
+            --yellow-dim: rgba(245, 197, 24, 0.15);
+            --white: #ffffff;
+            --white-dim: #e0e0e0;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--white-dim);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--yellow-primary);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--yellow-primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white-dim);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow-primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--yellow-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--yellow-glow) 0%, transparent 70%);
+            opacity: 0.4;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: var(--white);
+        }
+
+        .hero-text .highlight {
+            color: var(--yellow-primary);
+            display: block;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            color: var(--yellow-primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--white-dim);
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: 2px solid var(--yellow-primary);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--yellow-primary);
+            color: var(--bg-black);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--yellow-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--yellow-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--yellow-primary);
+            color: var(--bg-black);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--yellow-primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--yellow-primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--yellow-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-dark);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--white-dim);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--yellow-primary);
+        }
+
+        .skill-item h4 {
+            color: var(--yellow-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .skill-item p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Experience Section */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--yellow-primary);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 50%;
+            padding: 0 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--yellow-primary);
+            border-radius: 50%;
+            top: 0;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .timeline-content h3 {
+            color: var(--yellow-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-content li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.2rem;
+            position: relative;
+            color: var(--white-dim);
+            font-size: 0.95rem;
+        }
+
+        .timeline-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--yellow-primary);
+        }
+
+        /* Projects Section - UPDATED FOR SCREENSHOTS */
+        .projects {
+            background: var(--bg-dark);
+        }
+
+        .project-showcase {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        .project-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .project-header h3 {
+            font-size: 1.8rem;
+            color: var(--yellow-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Screenshot Gallery - Masonry Style */
+        .screenshot-section {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(245, 197, 24, 0.1);
+        }
+
+        .screenshot-section:last-child {
+            border-bottom: none;
+        }
+
+        .screenshot-category {
+            font-size: 1.2rem;
+            color: var(--yellow-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .screenshot-category::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--yellow-primary);
+            border-radius: 2px;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+            transition: all 0.3s;
+            background: var(--bg-black);
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--yellow-primary);
+            box-shadow: 0 5px 20px var(--yellow-glow);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+        }
+
+        .screenshot-caption {
+            padding: 0.75rem;
+            background: var(--bg-black);
+            border-top: 1px solid rgba(245, 197, 24, 0.1);
+        }
+
+        .screenshot-caption .date {
+            color: var(--yellow-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .screenshot-caption .desc {
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            border: 2px solid var(--yellow-primary);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--yellow-primary);
+            font-size: 2.5rem;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--yellow-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 1rem;
+            background: rgba(245, 197, 24, 0.1);
+            border-radius: 50%;
+            border: 1px solid var(--yellow-primary);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* Project Results */
+        .project-results {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            background: var(--bg-black);
+        }
+
+        .result-box {
+            background: rgba(245, 197, 24, 0.1);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(245, 197, 24, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .result-box:hover {
+            transform: scale(1.05);
+        }
+
+        .result-box .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow-primary);
+        }
+
+        .result-box .label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.3rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--yellow-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--yellow-primary);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--yellow-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            color: var(--white-dim);
+            font-size: 0.9rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--yellow-primary);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-dark);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--yellow-primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-black);
+            border: 1px solid rgba(245, 197, 24, 0.3);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--yellow-primary);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--yellow-primary);
+            color: var(--bg-black);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--yellow-glow);
+        }
+
+        .contact-alt {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--gray);
+        }
+
+        .contact-alt a {
+            color: var(--yellow-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-black);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--yellow-primary);
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 3rem;
+                text-align: left !important;
+            }
+
+            .timeline-dot {
+                left: 10px !important;
+                right: auto !important;
+            }
+
+            .screenshot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .lightbox-nav {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Freelance Badge */
+        .freelance-badge {
+            display: inline-block;
+            background: var(--yellow-primary);
+            color: var(--bg-black);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">YASAR.</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>T. Muhamad <span class="highlight">Yasar</span></h1>
+                <p class="subtitle">Digital Marketing Specialist</p>
+                <p>Results-driven Social Media Executive with hands-on experience in Meta Ads, Google Ads, and content strategy. Proven track record of managing paid campaigns, optimizing ad spend, and driving measurable business growth through data-driven marketing.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Hire Me</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number">2+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Campaigns Managed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100K+</span>
+                    <span class="stat-label">People Reached</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">₹1.8</span>
+                    <span class="stat-label">Avg. Cost Per 1K Reach</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p>Passionate about driving digital growth</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Turning Clicks into Customers</h3>
+                <p>I specialize in creating high-performing digital marketing campaigns that deliver real business results. From political outreach for ADMK to hospitality marketing for Zeco Stays, I bring strategic thinking and hands-on execution to every project.</p>
+                <p>My approach combines creative content strategy with rigorous data analysis, ensuring every rupee of ad spend works harder for your business.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h4>Meta Ads</h4>
+                    <p>Audience Targeting, A/B Testing, Budget Optimization, Campaign Management</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Google Ads</h4>
+                    <p>Search, Display, Video, Performance Max, Keyword Research</p>
+                </div>
+                <div class="skill-item">
+                    <h4>SEO</h4>
+                    <p>On-Page, Off-Page, Technical SEO, Content Strategy</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Analytics</h4>
+                    <p>Performance Tracking, ROI Optimization, Reporting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="section-header">
+            <h2>Work Experience</h2>
+            <p>My professional journey</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Social Media Executive</h3>
+                    <span class="date">Applied Science Corporation | 6 Months</span>
+                    <ul>
+                        <li>Planned and executed Meta Ads campaigns for ADMK party's digital outreach</li>
+                        <li>Managed PPC campaigns with keyword research to reduce CPC and improve CTR</li>
+                        <li>Created and managed Instagram & Facebook accounts with peak-time content scheduling</li>
+                        <li>Developed content calendars and monitored analytics to grow organic reach</li>
+                        <li>Conducted competitor analysis on rival political parties for data-driven strategy</li>
+                        <li>Produced weekly/monthly performance reports with actionable insights</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Freelance Digital Marketer <span class="freelance-badge">FREELANCE</span></h3>
+                    <span class="date">Zeco Stays via Ziro Platform | Freelance</span>
+                    <ul>
+                        <li>Managed full-cycle PPC and social media marketing campaigns for hospitality brand</li>
+                        <li>Executed Meta Ads and Google Ads campaigns targeting potential guests</li>
+                        <li>Optimized campaigns for bookings and brand visibility within budget constraints</li>
+                        <li>Delivered measurable results in lead generation and online engagement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section - ALL 12 SCREENSHOTS INCLUDED -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+            <p>Real campaigns, real results — Zeco Stays Freelance Project</p>
+        </div>
+        <div class="project-showcase">
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Zeco Stays - Meta Ads Campaign <span class="freelance-badge">FREELANCE</span></h3>
+                    <div class="project-meta">
+                        <span>🏨 Hospitality</span>
+                        <span>📱 Meta Ads Manager</span>
+                        <span>🎯 Lead Generation</span>
+                        <span>📅 Dec 2025 - Jan 2026</span>
+                        <span>📊 12 Screenshots Documented</span>
+                    </div>
+                </div>
+
+                <!-- January 9, 2026 -->
+                <div class="screenshot-section">
+                    <div class="screenshot-category">January 9, 2026 — Daily Campaign Performance</div>
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan9_1.jpg" alt="Jan 9 Campaign 1">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 9, 2026</div>
+                                <div class="desc">1,813 reach, 10 messaging conversations, ₹14.37 cost per result</div>
+                            </div>
+                        </div>
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan9_2.jpg" alt="Jan 9 Campaign 2">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 9, 2026</div>
+                                <div class="desc">686 reach, 4 conversations, ₹14.04 cost per result</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- January 8, 2026 -->
+                <div class="screenshot-section">
+                    <div class="screenshot-category">January 8, 2026 — High Engagement Day</div>
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan8_1.jpg" alt="Jan 8 Campaign 1">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 8, 2026</div>
+                                <div class="desc">2,508 reach, 10 conversations, ₹18.14 cost per result</div>
+                            </div>
+                        </div>
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan8_2.jpg" alt="Jan 8 Campaign 2">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 8, 2026</div>
+                                <div class="desc">1,910 reach, 7 conversations, ₹18.82 cost per result</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- January 7, 2026 -->
+                <div class="screenshot-section">
+                    <div class="screenshot-category">January 7, 2026 — Consistent Results</div>
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan7_1.jpg" alt="Jan 7 Campaign 1">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 7, 2026</div>
+                                <div class="desc">2,009 reach, 8 conversations, ₹23.26 cost per result</div>
+                            </div>
+                        </div>
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan7_2.jpg" alt="Jan 7 Campaign 2">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 7, 2026</div>
+                                <div class="desc">759 reach, 2 conversations, ₹34.08 cost per result</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- January 4, 2026 -->
+                <div class="screenshot-section">
+                    <div class="screenshot-category">January 4, 2026 — Cost Optimization Focus</div>
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan4_1.jpg" alt="Jan 4 Campaign 1">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 4, 2026</div>
+                                <div class="desc">509 reach, 91 page engagement, ₹8.64 cost per messaging conversation</div>
+                            </div>
+                        </div>
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan4_2.jpg" alt="Jan 4 Campaign 2">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 4, 2026</div>
+                                <div class="desc">Campaign selection view — 2 campaigns selected for analysis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- January 3, 2026 -->
+                <div class="screenshot-section">
+                    <div class="screenshot-category">January 3, 2026 — Multi-Campaign Overview</div>
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan3_1.jpg" alt="Jan 3 Campaign 1">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 3, 2026</div>
+                                <div class="desc">3 campaigns selected — 66,427 total reach, ₹467.07 spent</div>
+                            </div>
+                        </div>
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan3_2.jpg" alt="Jan 3 Campaign 2">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 3, 2026</div>
+                                <div class="desc">Campaign status view — Active and Completed campaigns</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- January 2, 2026 -->
+                <div class="screenshot-section">
+                    <div class="screenshot-category">January 2, 2026 — Peak Performance Day</div>
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan2_1.jpg" alt="Jan 2 Campaign 1">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 2, 2026</div>
+                                <div class="desc">112,015 reach — ZIRO Hotel Owners awareness campaign, ₹1.72 per 1K</div>
+                            </div>
+                        </div>
+                        <div class="screenshot-item" onclick="openLightbox(this)">
+                            <img src="screenshots/jan2_2.jpg" alt="Jan 2 Campaign 2">
+                            <div class="screenshot-caption">
+                                <div class="date">Jan 2, 2026</div>
+                                <div class="desc">Ad sets view — 75,876 reach, OTA Commission Pain targeting</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Results Summary -->
+                <div class="project-results">
+                    <div class="result-box">
+                        <div class="number">112K+</div>
+                        <div class="label">Peak Single-Day Reach</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">₹1.72</div>
+                        <div class="label">Cost Per 1K Reached</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">2,530</div>
+                        <div class="label">Page Engagement</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">10</div>
+                        <div class="label">Max Daily Conversations</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">Active</div>
+                        <div class="label">Campaign Status</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">12</div>
+                        <div class="label">Days Documented</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+        <span class="lightbox-nav lightbox-prev" onclick="changeImage(-1, event)">&#8249;</span>
+        <img id="lightbox-img" src="" alt="Screenshot">
+        <span class="lightbox-nav lightbox-next" onclick="changeImage(1, event)">&#8250;</span>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Services</h2>
+            <p>What I can do for you</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">📱</div>
+                <h3>Meta Ads Management</h3>
+                <p>Full-funnel Facebook & Instagram advertising from awareness to conversion.</p>
+                <ul class="service-features">
+                    <li>Campaign Strategy & Setup</li>
+                    <li>Audience Segmentation</li>
+                    <li>A/B Testing & Optimization</li>
+                    <li>Performance Reporting</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔍</div>
+                <h3>Google Ads</h3>
+                <p>Search, Display, and Performance Max campaigns that capture high-intent traffic.</p>
+                <ul class="service-features">
+                    <li>Keyword Research & Bidding</li>
+                    <li>Search Campaign Optimization</li>
+                    <li>Display Network Targeting</li>
+                    <li>Conversion Tracking</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">📈</div>
+                <h3>SEO & Content</h3>
+                <p>Organic growth strategies that build long-term visibility and authority.</p>
+                <ul class="service-features">
+                    <li>On-Page Optimization</li>
+                    <li>Technical SEO Audits</li>
+                    <li>Content Strategy</li>
+                    <li>Off-Page Link Building</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">📊</div>
+                <h3>Analytics & Reporting</h3>
+                <p>Data-driven insights to maximize ROI and inform strategic decisions.</p>
+                <ul class="service-features">
+                    <li>Custom Dashboard Setup</li>
+                    <li>Weekly/Monthly Reports</li>
+                    <li>Attribution Analysis</li>
+                    <li>Budget Optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Let's discuss your next project</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="purpose">Purpose</label>
+                    <select id="purpose" name="purpose" required>
+                        <option value="">Select an option...</option>
+                        <option value="job">Job Opportunity</option>
+                        <option value="freelance">Freelance Project</option>
+                        <option value="collaboration">Collaboration</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required placeholder="Tell me about your project or opportunity..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            <div class="contact-alt">
+                <p>Prefer email? Reach me directly at <a href="mailto:yasar81203@gmail.com">yasar81203@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" title="LinkedIn">💼</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="mailto:yasar81203@gmail.com" title="Email">✉️</a>
+            </div>
+            <p class="footer-text"> T. Muhamad Yasar. Built with passion for digital marketing.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'rgba(10, 10, 10, 0.98)';
+            navLinks.style.padding = '2rem';
+        });
+
+        // Lightbox functionality
+        let currentImageIndex = 0;
+        let allImages = [];
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            // Collect all images
+            allImages = Array.from(document.querySelectorAll('.screenshot-item img')).map(img => img.src);
+            currentImageIndex = allImages.indexOf(img.src);
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event.target.classList.contains('lightbox') || event.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function changeImage(direction, event) {
+            event.stopPropagation();
+            currentImageIndex += direction;
+            
+            if (currentImageIndex < 0) currentImageIndex = allImages.length - 1;
+            if (currentImageIndex >= allImages.length) currentImageIndex = 0;
+            
+            document.getElementById('lightbox-img').src = allImages[currentImageIndex];
+        }
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            if (e.key === 'ArrowLeft') changeImage(-1, e);
+            if (e.key === 'ArrowRight') changeImage(1, e);
+        });
+    </script>
+</body>
+</html>
